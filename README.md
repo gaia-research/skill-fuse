@@ -127,10 +127,21 @@ reference/
   register.md     -- write output + optional .gaia logging
 scripts/
   candidates.sh   -- list installed skills (bash, no deps)
-  validate.sh     -- check a SKILL.md is well-formed
+  validate.sh     -- check a SKILL.md is well-formed (parses the YAML frontmatter)
+  fixtures/       -- known-good / known-bad SKILL.md files for validate.sh --self-test
 ```
 
-No dependencies. No build step. No config files.
+No dependencies. No build step. No config files. (`validate.sh` uses PyYAML for a real
+frontmatter parse if it is installed; without it, it prints `parser: heuristic` and runs a weaker check.)
+
+### Contributing
+
+Before merging any change to `SKILL.md`, run:
+
+```bash
+bash scripts/validate.sh SKILL.md        # frontmatter must parse (see issue #7)
+bash scripts/validate.sh --self-test     # fixtures still behave as expected
+```
 
 ## Compatibility
 

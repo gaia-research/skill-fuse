@@ -40,6 +40,7 @@ Do not add meta-commentary. Output only the SKILL.md content.
    - Contains a `name:` field.
    - Contains a `description:` field.
    - Closes with `---` on its own line.
+   - Quote the `description:` value in double quotes if it contains a colon (for example `Trigger phrases:`), escaping inner quotes as `\"`; otherwise the YAML fails to parse and the skill will not load.
 2. Run validation script on the output:
    ```bash
    bash scripts/validate.sh <path-to-output-SKILL.md>
